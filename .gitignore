@@ -52,6 +52,10 @@ k8s/secret.yaml
 **/secret.yaml
 *-secret.yaml
 
+# Python
+__pycache__/
+*.pyc
+
 # Misc
 .qodo/
 *.tmp

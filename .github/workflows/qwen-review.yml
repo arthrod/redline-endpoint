@@ -63,7 +63,7 @@ jobs:
             echo "::endgroup::"
             if [ -f tsconfig.json ]; then
               echo "::group::tsc --noEmit"
-              bunx --bun typescript tsc --noEmit || true
+              bunx --bun --package typescript tsc --noEmit || true
               echo "::endgroup::"
             fi
           else
@@ -78,7 +78,7 @@ jobs:
             cargo fmt --all --check || true
             echo "::endgroup::"
             echo "::group::cargo clippy"
-            cargo clippy --all-targets --all-features -- -W clippy::all || true
+            cargo clippy --all-targets --all-features -- -D warnings || true
             echo "::endgroup::"
           else
             echo "No Rust files; skipping."
