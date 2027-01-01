@@ -60,7 +60,8 @@ public class CompareDocumentsEndpoint : Endpoint<CompareRequest>
                 {
                     AuthorForRevisions = req.Author ?? "Docxodus",
                     DetailThreshold = req.DetailThreshold ?? 0.15,
-                    CaseInsensitive = req.CaseInsensitive ?? false
+                    CaseInsensitive = req.CaseInsensitive ?? false,
+                    SimplifyMoveMarkup = true
                 };
 
                 result = WmlComparer.Compare(originalDoc, modifiedDoc, settings);
@@ -69,7 +70,8 @@ public class CompareDocumentsEndpoint : Endpoint<CompareRequest>
             {
                 var settings = new WmlComparerSettings
                 {
-                    AuthorForRevisions = req.Author ?? "Docxodus"
+                    AuthorForRevisions = req.Author ?? "Docxodus",
+                    SimplifyMoveMarkup = true
                 };
 
                 result = WmlComparer.Compare(originalDoc, modifiedDoc, settings);
