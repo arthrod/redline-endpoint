@@ -30,3 +30,5 @@ app.UseAuthorization();
 app.UseFastEndpoints();
 
 app.Run();
+
+public partial class Program { }

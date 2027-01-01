@@ -14,4 +14,11 @@
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.2" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Remove="RedlineApi.Tests/**" />
+    <Content Remove="RedlineApi.Tests/**" />
+    <EmbeddedResource Remove="RedlineApi.Tests/**" />
+    <None Remove="RedlineApi.Tests/**" />
+  </ItemGroup>
+
 </Project>

@@ -24,6 +24,9 @@ project.lock.json
 *.log
 logs/
 
+# Test results
+TestResults/
+
 # Debug/test output
 diagnosis/
 unpacked_*/
