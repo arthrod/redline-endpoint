@@ -30,6 +30,14 @@ public class CompareApiTests : IClassFixture<RedlineApiFactory>
     }
 
     [Fact]
+    public void Project_references_OpenApi_package_that_avoids_GHSA_v5pm_xwqc_g5wc()
+    {
+        var csproj = File.ReadAllText(Path.Combine(FindRepoRoot(), "RedlineApi.csproj"));
+        Assert.Contains("Include=\"Microsoft.AspNetCore.OpenApi\" Version=\"10.0.16\"", csproj);
+        Assert.DoesNotContain("Include=\"Microsoft.AspNetCore.OpenApi\" Version=\"10.0.2\"", csproj);
+    }
+
+    [Fact]
     public async Task Health_is_anonymous_and_reports_healthy()
     {
         var response = await _client.GetAsync("/health");
