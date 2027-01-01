@@ -76,6 +76,25 @@ public class CompareApiTests : IClassFixture<RedlineApiFactory>
         var documentXml = ReadDocumentXml(bytes);
         Assert.Contains("w:ins", documentXml);
         Assert.Contains("w:del", documentXml);
+        Assert.DoesNotContain("moveFrom", documentXml);
+        Assert.DoesNotContain("moveTo", documentXml);
+    }
+
+    [Fact]
+    public async Task Compare_with_optional_settings_still_simplifies_move_markup()
+    {
+        using var content = CreateCompareContent();
+        content.Add(new StringContent("0.15"), "DetailThreshold");
+        content.Add(new StringContent("true"), "CaseInsensitive");
+        using var request = Authorized("/api/compare", content);
+        var response = await _client.SendAsync(request);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var documentXml = ReadDocumentXml(await response.Content.ReadAsByteArrayAsync());
+        Assert.Contains("w:ins", documentXml);
+        Assert.Contains("w:del", documentXml);
+        Assert.DoesNotContain("moveFrom", documentXml);
+        Assert.DoesNotContain("moveTo", documentXml);
     }
 
     private static MultipartFormDataContent CreateCompareContent()

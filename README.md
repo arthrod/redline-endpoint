@@ -5,9 +5,8 @@ A high-performance .NET API that compares two DOCX documents and returns a redli
 ## Features
 
 - Compare two Word documents and generate a redlined version with tracked changes
-- Automatic cleanup of comparison artifacts for Word compatibility
-- Converts complex move operations to simple del/ins for maximum compatibility
-- JWT Bearer authentication support (configurable)
+- Asks Docxodus to emit simplified move markup (`del`/`ins`) instead of `moveFrom`/`moveTo`
+- JWT Bearer authentication required for `/api/compare`
 - Docker-ready deployment
 
 ## Tech Stack
@@ -36,6 +35,7 @@ The API will start on `http://localhost:9898` by default.
 
 ```bash
 curl -X POST http://localhost:9898/api/compare \
+  -H "Authorization: Bearer <token>" \
   -F "Original=@original.docx" \
   -F "Modified=@modified.docx" \
   -F "Author=Your Name" \
@@ -84,11 +84,11 @@ docker run -p 9898:9898 -e Jwt__Secret="your-secret-key-min-32-chars" redline-ap
 | `ASPNETCORE_ENVIRONMENT` | Environment (Development/Production) | `Production` |
 | `Jwt__Secret` | JWT signing secret (min 32 chars) | - |
 
-### Enable Authentication
+### Authentication
 
 1. Set the `Jwt__Secret` environment variable
-2. Remove `AllowAnonymous()` from `CompareDocumentsEndpoint.cs`
-3. Include `Authorization: Bearer <token>` header in requests
+2. Include `Authorization: Bearer <token>` header in `/api/compare` requests
+3. `/health` remains anonymous
 
 ## Project Structure
 
