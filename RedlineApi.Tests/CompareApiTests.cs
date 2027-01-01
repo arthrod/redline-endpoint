@@ -22,6 +22,15 @@ public class CompareApiTests : IClassFixture<RedlineApiFactory>
     }
 
     [Fact]
+    public void Kubernetes_deployment_injects_jwt_secret()
+    {
+        var deployment = File.ReadAllText(Path.Combine(FindRepoRoot(), "k8s", "deployment.yaml"));
+        Assert.Contains("name: Jwt__Secret", deployment);
+        Assert.Contains("name: jwt-secrets", deployment);
+        Assert.Contains("key: jwt-secret", deployment);
+    }
+
+    [Fact]
     public void Project_references_Docxodus_6_4_0()
     {
         var csproj = File.ReadAllText(Path.Combine(FindRepoRoot(), "RedlineApi.csproj"));
